@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три Telegram-бота · Интерактивное портфолио</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182D29;background:#f6f5ee;font:16px/1.45 'Segoe UI',sans-serif;--accent:#176353;--soft:#d9ede2}
+main,header{width:min(1080px,91%);margin:auto}header,.row{display:flex;align-items:center;gap:12px}
+header{padding:24px 0;border-bottom:1px solid #d5dad3;justify-content:space-between;font-size:14px}
+mark{background:#183d36;color:white;border-radius:12px;padding:8px;display:grid;place-items:center}
+svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+main{display:grid;grid-template-columns:1fr 1.08fr;gap:8%;padding:5vh 0 42px;align-items:center}
+h1{font-size:clamp(38px,4.6vw,65px);letter-spacing:-.052em;line-height:1.03;margin:0 0 20px;font-weight:650}
+p{margin:0 0 28px;color:#52655e;max-width:395px}small{font-size:13px;color:#566a62;display:block}
+button{color:inherit;cursor:pointer;font:inherit;border:none;border-radius:13px;background:transparent;transition:background .16s}
+nav{display:grid;gap:10px}nav button{padding:14px;text-align:left;border:1px solid #cfd8ce}
+button:hover{background:#ffffffa8}button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:white}
+i{font-style:normal;border-radius:12px;width:46px;height:46px;display:grid;place-items:center;flex-shrink:0}
+nav button:after{content:'→';margin-left:auto;font-size:20px}button[aria-pressed=true]:after{color:var(--accent)}
+article{border-radius:26px;box-shadow:0 18px 54px #233f3114;border:1px solid #d4ddd4;overflow:hidden;background:white}
+.top{padding:16px 21px}.top button{margin-left:auto;font-size:13px;color:var(--accent);padding:8px}
+.top button:hover{background:var(--soft)}#log{height:clamp(230px,37vh,430px);overflow:auto;background-color:var(--soft);background-image:radial-gradient(#29493a17 1px,transparent 1px);background-size:18px 18px;padding:18px}
+.bubble{white-space:pre-line;background:white;padding:11px 15px;width:fit-content;max-width:90%;margin-bottom:10px;border-radius:16px 16px 16px 3px;box-shadow:0 2px 3px #12282209;overflow-wrap:anywhere}
+.me{margin-left:auto;color:white;background:var(--accent);border-radius:16px 16px 3px 16px}
+#buttons{display:flex;flex-wrap:wrap;gap:7px;padding:15px 18px;min-height:84px;align-content:center}
+#buttons button{background:var(--soft);color:var(--accent);font-weight:600;flex:auto;padding:11px 14px;font-size:14px}
+#buttons button:hover{background:var(--accent);color:white}
+aside{margin:0 18px 18px;background:#f7f8f6;padding:14px 16px;border:1px solid #e6e9e3;border-radius:14px}
+#ticket{font-size:14px;white-space:pre-line;margin-top:5px}
+.note{margin-top:20px}.tag{display:flex;align-items:center;gap:8px}.tag:before{content:'';border-radius:50%;background:#359e77;width:8px;height:8px}
+@media(max-width:770px){main{grid-template-columns:1fr;gap:22px;padding-top:22px;width:min(94%,510px)}header{padding:12px 0;font-size:12px}h1{font-size:36px;margin-bottom:12px}h1 br{display:none}p{font-size:14px;margin-bottom:14px}nav{grid-template-columns:repeat(3,1fr);gap:6px}nav button.row{flex-direction:column;gap:6px;text-align:center;padding:8px 0;font-size:13px}nav button:after,nav small{display:none}nav i{width:34px;height:34px}.note{margin:12px 0 0;font-size:12px}#log{height:235px}.top{padding:10px 12px}.top button{font-size:12px}#buttons{min-height:0;padding:12px}.bubble{font-size:14px}article{border-radius:18px}}
+</style>
+<header><div class="row"><mark><svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10H10l-6 4v-4H2V7a2 2 0 0 1 2-2Z M7 11h2m4 0h4"/></svg></mark><b>Telegram-боты</b></div><div class="tag">Интерактивное демо</div></header>
+<main>
+<section>
+<h1>От вопроса<br> до заявки</h1>
+<p>Выберите бота и пройдите диалог за клиента. После подтверждения увидите, что получит менеджер.</p>
+<nav aria-label="Примеры"></nav>
+<small class="note">Все данные вымышлены. Демо работает локально и ничего не отправляет.</small>
+</section>
+<article>
+<div class="row top"><div id="badge"></div><div><b id="brand"></b><small id="kind"></small></div><button id="restart">↻ Сначала</button></div>
+<div id="log" role="log" aria-label="Диалог"></div>
+<div id="buttons"></div>
+<aside aria-live="polite"><small>У менеджера</small><div id="ticket">Здесь появится карточка заявки</div></aside>
+</article>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const bots=[
+ ['Заявка','Форма','Фотостудия','Анкета и частые вопросы','#176353','#d9ede2','M3 7h4l2-3h6l2 3h4v13H3Z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0'],
+ ['Бронь','Плёс','Отдых у озера','Выбор места, даты и отмена','#225787','#dfebf7','M2 14l6-9 4 6 3-4 7 7M2 17q2-2 5 0t5 0 5 0 5 0M2 21q2-2 5 0t5 0 5 0 5 0'],
+ ['Магазин','Нить','Базовая одежда','Размер, артикул и допродажа','#923d25','#f7e3d8','M4 8h16l1 13H3ZM8 10V6a4 4 0 0 1 8 0v4']
+];
+let current=0,place,day,product,color,size,body,name,number=0;
+const bookings=new Map();
+const nav=document.querySelector('nav');
+function icon(b){return '<i style="background:'+b[5]+';color:'+b[4]+'"><svg viewBox="0 0 24 24"><path d="'+b[6]+'"/></svg></i>'}
+bots.forEach((b,i)=>{
+ const btn=document.createElement('button');
+ btn.className='row';btn.innerHTML=icon(b)+'<span><b>'+b[0]+'</b><small>'+b[3]+'</small></span>';
+ btn.onclick=()=>select(i);nav.append(btn);
+});
+function select(i){
+ current=i;const b=bots[i];
+ document.body.style.setProperty('--accent',b[4]);document.body.style.setProperty('--soft',b[5]);
+ Array.from(nav.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
+ $('brand').textContent=b[1];$('kind').textContent=b[2];$('badge').innerHTML=icon(b);
+ restart();
+}
+function bubble(text,mine=false){
+ const el=document.createElement('div');el.className='bubble'+(mine?' me':'');el.textContent=text;
+ $('log').append(el);$('log').scrollTop=$('log').scrollHeight;
+}
+function ask(text,choices,back=true){
+ bubble(text);$('buttons').replaceChildren();
+ if(back) choices.push(['В начало',home]);
+ for(const [label,action] of choices){
+  const btn=document.createElement('button');btn.textContent=label;
+  btn.onclick=()=>{bubble(label,true);action(label)};$('buttons').append(btn);
+ }
+}
+function restart(){
+ $('log').replaceChildren();$('ticket').textContent='Здесь появится карточка заявки';home();
+}
+$('restart').onclick=restart;
+function home(){
+ if(current===0)ask('Фотостудия «Форма». Чем помочь?',[['Оставить заявку',lead],['Частые вопросы',faq]],false);
+ if(current===1)ask('Плёс · отдых у озера. Выберите место на день.',[['Мостик',calendar],['Беседка',calendar],['Мои брони',mine]],false);
+ if(current===2)ask('Нить · базовая одежда. Что посмотрим?',[['Футболка',colors],['Худи',colors]],false);
+}
+function faq(q){
+ const answers={'Сколько стоит?':'Съёмка от 3 000 ₽ за час. Аренда зала включена.','Когда будут фото?':'Отправим ссылку на галерею в течение 7 дней.','Можно с питомцем?':'Да, предупредите фотографа при согласовании даты.'};
+ ask(answers[q]||'Что хотите узнать?',[...Object.keys(answers).map(key=>[key,faq]),['Оставить заявку',lead]]);
+}
+function lead(){ask('1/3 · Как вас зовут?',['Анна','Михаил'].map(n=>[n,service]))}
+function service(n){name=n;ask('2/3 · Какая съёмка нужна?',['Портрет','Семейная','Для бренда'].map(s=>[s,()=>contact(name+' · '+s)]))}
+function calendar(p){
+ place=p;const free=[];
+ for(let i=1;i<=7;i++){
+  const d=new Date();d.setDate(d.getDate()+i);const label=d.toLocaleDateString('ru-RU');
+  if(!bookings.has(p+' · '+label))free.push([label,()=>contact(p+' · '+label)]);
+ }
+ ask(free.length?'Свободные даты на неделю':'На этой неделе свободных дат нет.',free);
+}
+function mine(){
+ const items=[...bookings].map(([key,id])=>['Отменить №'+id,()=>ask('Освободить место по брони №'+id+'?',[['Да, отменить',()=>{
+  bookings.delete(key);$('ticket').textContent='Бронь №'+id+' отменена';ask('Бронь отменена.',[])
+ }]])]);
+ ask(items.length?[...bookings].map(([k,id])=>'№'+id+' · '+k).join('\n'):'Предстоящих броней нет.',items)
+}
+function colors(p){
+ product=p;ask(p+' · '+(p==='Худи'?3900:1900)+' ₽. Выберите цвет.',['Графит','Молочный'].map(c=>[c,sizes]));
+}
+function sizes(c){color=c;ask('Выберите размер.',['S','M','L','XL'].map(s=>[s,extra]))}
+function extra(s){
+ size=s;ask('Добавить шопер за 500 ₽?',[['Добавить',()=>order(true)],['Без шопера',()=>order(false)]])
+}
+function order(add){
+ const code=(product==='Худи'?'HD':'TS')+'-'+(color==='Графит'?'GR':'ML')+'-'+size;
+ const price=(product==='Худи'?3900:1900)+(add?500:0);
+ contact([product,color,size].join(' · ')+'\nАртикул '+code+(add?'\n+ Шопер':'')+'\nИтого '+price+' ₽')
+}
+function contact(info){
+ body=info;ask(['3/3 · Ваш контакт в Telegram?','Ваш контакт для связи по брони?',info+'\nВаш контакт в Telegram?'][current],[['@demo_client',check]]);
+}
+function check(){
+ ask('Проверьте данные\n'+body+'\nКонтакт @demo_client',[['Подтвердить',finish]]);
+}
+function finish(){
+ number++;if(current===1)bookings.set(body,number);
+ const receipt=['Заявка','Бронь','Заказ'][current]+' №'+number;
+ $('ticket').textContent=receipt+'\n'+body+'\nКонтакт @demo_client';
+ ask('Готово! '+receipt+' в демо.',current===1?[['Мои брони',mine]]:[]);
+}
+select(0);
+</script>
+</html>
