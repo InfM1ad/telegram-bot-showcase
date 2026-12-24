@@ -1,0 +1,25 @@
+// Run from the repository root with node consultant/test_browser.js
+const {readFileSync}=require('node:fs');
+const {runInNewContext}=require('node:vm');
+const assert=require('node:assert/strict');
+const code=['guide','brain'].map(n=>readFileSync('docs/ai/'+n+'.js','utf8')).join('\n');
+const reply=runInNewContext(code+'\nanswer');
+const profile={};
+const chat=s=>reply(profile,s).replace(/\s+/g,' ');
+assert.match(chat('Хочу в Карелию на двоих'),/36 000/);
+assert.match(chat('А на троих?'),/54 000/);
+assert.match(chat('Что входит?'),/завтраки/);
+assert.match(chat('А Алтай?'),/96 000/);
+assert.match(chat('Сравнить туры'),/75 000/);
+assert.match(chat('А на 4 человека?'),/128 000/);
+assert.match(chat('Сколько дней?'),/5 дней/);
+chat('Есть варианты на два дня?');
+assert.equal(profile.size,4);
+assert.match(chat('Какие даты?'),/менеджер/);
+assert.match(chat('Сколько на 12 человек?'),/от 1 до 8/);
+assert.match(chat('Оставить заявку'),/Создать тестовую/);
+assert.equal(profile.action,'lead');
+assert.match(chat('Напомни завтра'),/подтвердите/i);
+assert.equal(profile.action,'remind');
+assert.match(chat('Не напоминай'),/выключены/);
+console.log('Browser conversation OK');

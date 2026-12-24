@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Север · ИИ-консультант по турам</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#163f40"/><path d="M5 30 18 10l5 8 4-5 10 17H5Z" fill="#b5ecda"/><path d="m13 30 8-12 8 12Z" fill="#367770"/><circle cx="30" cy="9" r="3" fill="#ffb267"/></svg> Север</div>
+<a href="../index.html">Все боты ↗</a></header>
+<main>
+<div class="intro"><div><h1>Консультант по турам</h1>
+<p>Спросите о поездке и поменяйте число гостей. Бот запомнит маршрут и пересчитает цену.</p></div>
+<button id="reset" class="quiet">↻ Начать заново</button></div>
+<div class="grid">
+<section class="chat">
+<div class="hero">
+<svg preserveAspectRatio="xMaxYMid slice" viewBox="0 0 680 128" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#75c7bf"/><stop offset="1" stop-color="#ffe2b6"/></linearGradient><linearGradient id="fog"><stop stop-color="#10363b"/><stop offset=".46" stop-color="#10363b" stop-opacity=".88"/><stop offset="1" stop-color="#174040" stop-opacity="0"/></linearGradient>
+<path id="pine" d="M0 0 -7 17 -4 16 -12 29 -7 27 -17 44 17 44 7 27 12 29 4 16 7 17Z"/></defs>
+<rect width="680" height="128" fill="url(#sky)"/><circle cx="566" cy="48" r="32" fill="#ffdc96"/>
+<path d="M260 94 385 24 399 26 426 12 470 43 480 39 523 66 604 35 618 41 661 14 689 31V128H0Z" fill="#699f95"/>
+<path d="m388 32 38-20 36 26-28-11-6 7-5-9-10 10-6-4-30 20Z" fill="#e1e9d7"/>
+<path d="M220 88 377 36 459 79 486 69 520 83 566 75 649 45 704 65V128H0Z" fill="#347875"/>
+<path d="M299 55 490 96 606 94 680 54V128H0Z" fill="#215658"/>
+<path d="M450 94 Q485 105 552 110L482 128H655L571 104 604 94Z" fill="#80bdb1"/>
+<path d="M525 98h46m-23 4h16m-10 11h29m-65 9h70" stroke="#fdd398" stroke-width="2"/>
+<g fill="#133f41"><use href="#pine" transform="translate(630 67)"/><use href="#pine" transform="translate(668 24) scale(2.4)"/><use href="#pine" transform="translate(649 55) scale(1.7)"/><use href="#pine" transform="translate(615 90) scale(.8)"/><path d="m593 128 87-42v42Z"/><use href="#pine" transform="translate(432 72) scale(1.4)"/><use href="#pine" transform="translate(461 87)"/><path d="M0 82 500 128H0Z"/></g>
+<rect width="590" height="128" fill="url(#fog)"/></svg>
+<div><div class="eyebrow">ЧАТ С КЛИЕНТОМ</div><h2>Ася · Север</h2><span id="mode">Локальный классификатор · без сети</span></div>
+</div>
+<div id="log" role="log" aria-label="Диалог"></div>
+<div id="chips"></div>
+<form id="send"><input id="line" aria-label="Сообщение" autocomplete="off" placeholder="Например, сколько на двоих?" maxlength="450" required><button aria-label="Отправить в демо" class="primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></button></form>
+</section>
+<div class="right">
+<section class="panel">
+<div class="eyebrow">У МЕНЕДЖЕРА</div>
+<div class="row"><h2>Карточка клиента</h2><span id="status"></span></div>
+<dl id="card" aria-live="polite"></dl>
+<div id="timer"></div>
+</section>
+<section class="panel">
+<h2>Команды администратора</h2>
+<div id="tabs"><button>/clients</button><button>/ask</button><button>/broadcast</button></div>
+<div id="admin"></div>
+</section>
+<details class="panel"><summary>Подключить языковую модель</summary>
+<p>По умолчанию работает локальный классификатор с готовыми ответами. Для свободного диалога можно загрузить Qwen2.5 1.5B через WebLLM. Нужен браузер с WebGPU и около 2 ГБ свободной видеопамяти. Загрузка может занять несколько минут.</p>
+<button id="load">Загрузить Qwen · около 1 ГБ</button>
+<small id="progress" role="status"></small></details>
+</div></div>
+<footer>Учебная демонстрация · Туры вымышлены. Чат живёт в этой вкладке. Сообщения и заявки никуда не отправляются. Используйте тестовые данные.</footer>
+</main>
+<script src="guide.js"></script><script src="brain.js"></script><script src="app.js"></script>
+</body></html>

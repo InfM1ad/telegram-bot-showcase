@@ -1,0 +1,31 @@
+*{box-sizing:border-box}body{margin:0;color:#16393a;background:#f3f5f0;font:16px/1.45 'Segoe UI',Arial,sans-serif}
+main,header{width:min(1120px,93%);margin:auto}header,.row,.intro,.brand,form,#tabs,#chips{display:flex;align-items:center;gap:10px}
+header,.row,.intro{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid #d6dfd9}.brand{font-size:23px;font-weight:700;letter-spacing:-.7px}
+a,button{font-weight:600;color:#195953}a{text-decoration:none;font-size:14px}a:hover{text-decoration:underline}
+h1,h2,p,dl{margin:0}h1{font-size:clamp(29px,3.8vw,46px);letter-spacing:-.046em;line-height:1.15;margin-bottom:8px}h2{font-size:20px;letter-spacing:-.5px}
+.intro{margin:30px 0 24px}p,small,footer,dt{color:#506967}button,input,textarea{font:inherit}
+button,summary{cursor:pointer}button{border:none;background:#e6f3ef;border-radius:11px;padding:10px 13px;font-size:14px;font-weight:600;line-height:1.25}
+.quiet{background:none;white-space:nowrap}button:hover{background:#d1eae2}button:disabled{opacity:.55;cursor:default}
+.primary,button[aria-pressed=true]{background:#126559;color:white}.primary:hover{background:#0b4e46}
+.grid{display:grid;grid-template-columns:1.42fr 1fr;align-items:start;gap:20px}
+section,details{background:white;border:1px solid #dae2dc;border-radius:21px;overflow:hidden;box-shadow:0 6px 21px #173a3906;min-width:0}
+.hero{min-height:120px;overflow:hidden;position:relative;background:#123d3d;color:white}
+.hero svg{width:100%;height:100%;position:absolute;inset:0}.hero div{position:relative}.hero>div{padding:19px 24px;text-shadow:0 1px 5px #153433}.hero h2{font-size:24px;margin:3px 0}.hero span{font-size:13px;color:#dcf6ef}
+.eyebrow{font-weight:700;color:#57746e;font-size:11px;letter-spacing:1.5px;margin-bottom:5px}.hero .eyebrow{color:#a7e7d5}
+#log{height:clamp(230px,34vh,410px);background:#eff4f1;padding:20px;overflow:auto;overscroll-behavior:contain}
+.bubble{white-space:pre-line;font-size:15px;max-width:89%;width:fit-content;padding:12px 16px;margin-bottom:11px;border-radius:16px 16px 16px 3px;background:white;box-shadow:0 2px 6px #19372908;overflow-wrap:anywhere}
+.me{margin-left:auto;border-radius:16px 16px 3px 16px;background:#15665b;color:white}
+.event{color:#496d67;font-size:13px;text-align:center;margin:10px}
+#chips{padding:14px 18px 5px;flex-wrap:wrap;gap:7px}#chips button{font-size:13px;padding:9px 11px}
+form{padding:12px 17px 17px}input,textarea{border:1px solid #cbd9d3;min-width:0;flex:1;background:#fafbf9;padding:12px;border-radius:12px;color:inherit;width:100%;outline-color:#11655a}textarea{resize:vertical;font-size:14px}
+form button{height:48px;width:48px;display:grid;place-items:center}
+.right{display:grid;gap:14px;min-width:0}.panel{padding:20px 22px}.panel p, #admin, #timer, dl{font-size:14px}
+#status{background:#ffefd2;color:#784a16;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600}
+#status.ready{background:#d3f4e3;color:#0e5846}
+dl{margin-top:12px;display:grid;grid-template-columns:1fr 1.25fr;gap:8px}dd{margin:0;text-align:right;font-weight:600}
+#timer{margin-top:14px;padding-top:12px;border-top:1px solid #e6ebe7;color:#486562}
+#timer button,#admin button{padding:8px;font-size:13px}#tabs{margin:12px 0 14px;gap:7px;flex-wrap:wrap}#tabs button{font-family:Consolas,monospace;font-size:13px}
+#admin p{white-space:pre-line;overflow-wrap:anywhere;margin:8px 0}#admin button{margin-right:5px}
+summary{font-size:14px;font-weight:600}details.panel{padding:15px 20px}details p,details small{display:block;margin:10px 0 0;overflow-wrap:anywhere}#load{margin-top:12px}
+footer{padding:22px 0;font-size:13px}button:focus-visible,summary:focus-visible{outline:3px solid #d48829}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main,header{width:min(600px,94%)}.intro{margin:16px 0;display:block}.intro p{font-size:14px}.intro button{padding:9px 0 0;font-size:13px}header{padding:10px 0}.hero{min-height:100px}.hero>div{padding:13px 15px}.hero svg{width:100%}.hero h2{font-size:21px}.hero div{text-shadow:0 1px 5px #132f30}.hero>div{background:linear-gradient(90deg,#10363bf0,transparent 90%)}#log{height:245px;padding:12px}.bubble{font-size:14px}#chips{padding:12px 12px 0}form{padding:12px}.panel{padding:16px}.row h2{font-size:18px}}
