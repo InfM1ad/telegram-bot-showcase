@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смена · Отчёты бригад</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e43;--light:#597084;--line:#dce5eb;--blue:#1268bb;--green:#00695a}
+body{margin:0;color:var(--ink);background:#eff3f7;font:15px/1.45 'Segoe UI',Arial,sans-serif}
+header{background:#122c42;color:white}
+main,nav{width:min(1360px,95%);margin:auto}
+nav,.row,.brand,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{justify-content:flex-start}
+nav{min-height:70px}
+.logo{width:37px;flex-shrink:0}
+nav strong{font-size:23px;letter-spacing:-.7px}
+nav span{color:#c3d6e5;font-size:14px;border-left:1px solid #536a7c;padding-left:14px}
+button,input,select{font:inherit;color:inherit;border:1px solid #cddbe6;border-radius:9px;background:white;padding:8px 10px;max-width:100%;min-width:0}
+button{cursor:pointer;font-weight:600;transition:background .15s;border-color:#cddbe6}
+button:hover{background:#e2edf7}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #70bafa;outline-offset:2px}
+nav button{background:transparent;color:#e3f0fa;border-color:#607991;font-size:14px}
+nav button:hover{background:#244661}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,2.4vw,36px);letter-spacing:-.035em;line-height:1.2}
+h2{font-size:19px;letter-spacing:-.02em}
+.small,small,label{display:block;color:var(--light);font-size:13px;font-weight:500}
+.head{margin:22px 0 18px;flex-wrap:wrap}
+.head p{margin-top:5px;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:13px;background:#d9f3ea;padding:6px 12px;border-radius:19px;font-weight:650}
+.pill:before{content:'';width:7px;height:7px;background:#15957b;border-radius:50%}
+.layout{display:grid;grid-template-columns:355px minmax(0,1fr);gap:20px;align-items:start}
+.panel{border-radius:18px;border:1px solid var(--line);box-shadow:0 6px 20px #1e405508;overflow:hidden;background:white;min-width:0}
+.chat{padding:15px 19px;background:#fff;border-bottom:1px solid var(--line)}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#55bbee,#0c78bc)}
+.phone{background:radial-gradient(#c9dce8 .7px, transparent .9px) 0 0/14px 14px,#e0edf5;padding:16px}
+.bubble{padding:10px 13px;border-radius:15px 15px 15px 3px;background:white;font-size:14px;margin:0 9px 10px 0}
+form{padding:14px;background:white;border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.full{grid-column:1/-1}
+input,select{display:block;width:100%;margin-top:4px;font-size:14px;font-weight:500;color:var(--ink);height:39px}
+label{min-width:0}
+input[type=file]{font-size:12px;padding:5px;height:38px;border-style:dashed}
+input::file-selector-button{cursor:pointer;border:none;background:#e6f0fa;color:#115e9d;font-weight:600;border-radius:6px;padding:5px 8px}
+.primary{color:white;background:var(--blue);border:none;padding:12px;font-size:15px}
+.primary:hover{background:#0b559f}
+#notice{background:#d6f7e6;margin:11px 0 0 12px;border-radius:14px 14px 3px 14px;color:#0c5844;font-size:14px;overflow-wrap:anywhere}
+#notice:not(:empty){padding:10px 13px}
+.manager{padding:20px}
+.export{display:flex;gap:7px;align-items:center;color:var(--green);font-size:14px;border-color:#b9dcd4}
+.filters{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;margin:16px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.metric{padding:13px;background:#eff4f8;border-radius:12px}
+.metric:first-child{background:#143853;color:white}
+.metric:first-child small{color:#cbdfed}
+.metric strong{display:block;font-size:clamp(22px,2.1vw,31px);letter-spacing:-.04em;line-height:1.2;margin-top:3px;overflow-wrap:anywhere}
+.scroll{overflow:auto;max-height:300px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-spacing:0;font-size:14px}
+td,th{padding:10px;text-align:left;white-space:nowrap;vertical-align:middle}
+th{position:sticky;top:0;background:#f4f7fa;font-size:12px;font-weight:600;color:#526b80}
+td{border-top:1px solid #e6edf2;font-variant-numeric:tabular-nums}
+td:nth-child(2){min-width:105px;max-width:215px;white-space:normal;overflow-wrap:anywhere}
+td:nth-child(n+3),th:nth-child(n+3){text-align:right}
+tr.fresh{background:#e0f6ee}
+td small{font-size:12px}
+.thumb{border:0;padding:0;display:block;margin-left:auto}
+.thumb img{width:43px;height:34px;object-fit:cover;display:block;border-radius:6px}
+.summary{background:#eef8f6;padding:14px 16px;border-radius:12px;margin-top:15px;overflow-wrap:anywhere}
+.summary b{color:var(--green);font-size:15px}
+.summary p{margin-top:5px;font-size:14px}
+footer{padding:16px 1px 24px}
+dialog{background:white;border:0;border-radius:15px;max-width:min(90vw,850px);padding:16px;color:inherit}
+dialog::backdrop{background:#0c263acc}
+dialog img{max-width:100%;max-height:70vh;display:block;margin-top:10px}
+#caption{overflow-wrap:anywhere}
+@media(max-width:1050px){.layout{grid-template-columns:320px minmax(0,1fr);gap:12px}.phone,.manager{padding:12px}.filters{display:flex;flex-wrap:wrap;gap:8px}.filters label{flex:1 1 144px}.metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){main,nav{width:min(95%,600px)}.layout{grid-template-columns:1fr}.row{flex-wrap:wrap}.head{margin:15px 0}nav span{display:none}.head .pill{display:none}nav button{font-size:12px}.manager h2{font-size:17px}.scroll{max-height:340px}.metrics{gap:7px}.metric{padding:9px}input,select{font-size:16px}form{padding:10px}.phone{padding:10px}.filters label{flex-basis:100%}.summary .row{gap:4px}}
+</style>
+<header><nav><div class="brand"><svg class="logo" viewBox="0 0 40 40"><path fill="#50dec2" d="M2 32 19 3h8L10 32ZM15 32l14-23 4 7-10 16ZM28 32l7-12 5 12Z"/></svg><strong>Смена</strong><span>Строительные объекты</span></div><button id="restart">↻ Вернуть пример</button></nav></header>
+<main>
+<div class="head"><div><h1>Отчёты бригад за день</h1><p class="small">Нажмите «Передать отчёт». Запись появится в журнале, а итоги и сводка обновятся.</p></div><span class="pill">Локальное демо</span></div>
+<div class="layout">
+<section class="panel">
+<div class="chat brand"><div class="avatar"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M2 12 23 4 19 23 11 17 20 7 8 15Z" fill="white"/></svg></div><div><h2>Бот прораба</h2><small>Демо чата Telegram</small></div></div>
+<div class="phone">
+<p class="bubble">Заполните отчёт за смену. Укажите часы на одного человека. Фото можно добавить с устройства.</p>
+<form id="report">
+<label class="full">Объект<select id="site"></select></label>
+<label>Бригада<select id="crew"></select></label>
+<label>Дата<input id="date" type="date" required></label>
+<label class="full">Выполненная работа<input id="task" type="text" required maxlength="70" value="Укладка плитки" pattern=".*\S.*"></label>
+<label>Объём<input id="qty" type="number" step="0.01" min="0.01" max="1000000" required value="48"></label>
+<label>Единица<select id="unit"><option>м²</option><option>м³</option><option>м</option><option>шт.</option></select></label>
+<label>Человек<input id="people" type="number" min="1" max="1000" required value="4"></label>
+<label>Часов на каждого<input id="hours" type="number" min="0.25" max="24" step="0.25" required value="8"></label>
+<label class="full">Фото · JPG, PNG или WebP до 8 МБ<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
+<button class="primary full" id="send">Передать отчёт →</button>
+</form>
+<p id="notice" role="status"></p>
+</div></section>
+<section class="panel manager">
+<div class="row"><h2>Журнал руководителя</h2><button class="export" id="export"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Excel · CSV</button></div>
+<div class="filters">
+<label>День<input type="date" id="day" required></label>
+<label>Объект<select id="filterSite"></select></label>
+<label>Бригада<select id="filterCrew"></select></label>
+</div>
+<div class="metrics" aria-live="polite">
+<div class="metric"><small>Человеко-часы</small><strong id="total"></strong></div>
+<div class="metric"><small>Отчёты</small><strong id="count"></strong></div>
+<div class="metric"><small>Бригады</small><strong id="teams"></strong></div>
+<div class="metric"><small>Объекты</small><strong id="sites"></strong></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Объект / бригада</th><th>Работа</th><th>Объём</th><th>Чел. × ч</th><th>Чел.-ч</th><th>Фото</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="summary"><div class="row"><b id="summaryTitle">Сводка дня</b><small>Расчёт по данным</small></div><p id="summary"></p></div>
+</section>
+</div>
+<footer class="small">Учебные данные. Всё работает в браузере без API, Telegram и ИИ. Сводка строится по шаблону. Записи и фотографии исчезнут при обновлении страницы. CSV содержит строки по фильтрам без самих фотографий.</footer>
+</main>
+<dialog id="viewer"><div class="row"><b id="caption"></b><button id="closePhoto">Закрыть</button></div><img id="image" alt="Фото выполненной работы"></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const show=(id,t)=>$(id).textContent=t;
+const value=id=>$(id).value;
+const num=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
+const fmt=d=>d.split('-').reverse().join('.');
+function localDate(offset=0){
+ const d=new Date();d.setDate(d.getDate()+offset);
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+const sites=['ЖК «Речной»','БЦ «Маяк»','ЖК «Северный»'];
+const crews=['Бригада № 1','Бригада № 2','Бригада № 3','Бригада № 4','Бригада № 5'];
+function fill(id,items,all){
+ if(all)$(id).add(new Option(all,''));
+ for(const item of items)$(id).add(new Option(item,item));
+}
+fill('site',sites);fill('crew',crews);fill('filterSite',sites,'Все объекты');fill('filterCrew',crews,'Все бригады');
+let records=[],latest=null;
+function reset(){
+ for(const r of records)if(r.photo)URL.revokeObjectURL(r.photo);
+ $('report').reset();
+ const date=localDate(),prev=localDate(-1);
+ $('date').value=$('day').value=date;
+ $('date').max=$('day').max=date;
+ $('filterSite').value=$('filterCrew').value='';
+ records=[
+ [date,0,1,'Штукатурка стен',84,'м²',5,8],
+ [date,1,2,'Монтаж кабеля',165,'м',3,7],
+ [date,2,3,'Кладка перегородок',42,'м²',4,8],
+ [date,1,4,'Заливка бетона',24,'м³',6,6],
+ [prev,0,0,'Грунтовка пола',62,'м²',4,6],
+ [prev,1,2,'Монтаж кабеля',148,'м',3,8]
+ ].map(([date,i,j,task,qty,unit,people,hours])=>({date,site:sites[i],crew:crews[j],task,qty,unit,people,hours}));
+ latest=null;show('notice','');draw();
+}
+function filtered(){
+ const site=value('filterSite'),crew=value('filterCrew');
+ return records.filter(r=>r.date===value('day')&&(!site||r.site===site)&&(!crew||r.crew===crew));
+}
+const effort=r=>r.people*r.hours;
+function stats(rows){
+ const volumes=new Map(),loads=new Map();let total=0;
+ for(const r of rows){
+ total+=effort(r);volumes.set(r.unit,(volumes.get(r.unit)||0)+r.qty);
+ loads.set(r.site,(loads.get(r.site)||0)+effort(r));
+ }
+ const peak=[...loads].sort((a,b)=>b[1]-a[1])[0];
+ return {total,count:rows.length,teams:new Set(rows.map(r=>r.crew)).size,sites:loads.size,peak,volumes};
+}
+function cell(tr,t){
+ const td=document.createElement('td');td.textContent=t;tr.append(td);return td;
+}
+function draw(){
+ const rows=filtered(),sum=stats(rows),body=$('rows');
+ body.replaceChildren();
+ for(const key of ['total','count','teams','sites'])show(key,num(sum[key]));
+ $('export').disabled=!rows.length;
+ for(const r of rows){
+ const tr=document.createElement('tr');if(r===latest)tr.className='fresh';
+ const name=cell(tr,r.site),sub=document.createElement('small');sub.textContent=r.crew;name.append(sub);
+ cell(tr,r.task);cell(tr,num(r.qty)+' '+r.unit);cell(tr,r.people+' × '+num(r.hours));cell(tr,num(effort(r)));
+ const pic=cell(tr,r.photo?'':'—');
+ if(r.photo){
+ const btn=document.createElement('button'),img=document.createElement('img');btn.className='thumb';img.src=r.photo;img.alt='Открыть фото · '+r.task;btn.append(img);pic.append(btn);
+ btn.onclick=()=>{$('image').src=r.photo;show('caption',r.site+' · '+r.task);$('viewer').showModal()};
+ }
+ body.append(tr);
+ }
+ show('summaryTitle','Сводка дня · '+fmt(value('day')));
+ if(!rows.length){
+ const tr=document.createElement('tr');cell(tr,'Отчётов по фильтрам нет').colSpan=6;body.append(tr);
+ show('summary','Измените фильтры или передайте отчёт за выбранную дату.');return;
+ }
+ const list=[...sum.volumes].map(([u,q])=>num(q)+' '+u).join(', ');
+ const lead=sum.sites>1?' Больше всего трудозатрат на объекте '+sum.peak[0]+' — '+num(sum.peak[1])+' чел.-ч.':'';
+ show('summary','Выполнено по отчётам — '+list+'. Трудозатраты — '+num(sum.total)+' чел.-ч.'+lead+' Отчётов с фото — '+rows.filter(r=>r.photo).length+' из '+rows.length+'.');
+}
+$('report').onsubmit=async e=>{
+ e.preventDefault();
+ const form=$('report'),send=$('send');
+ if(send.disabled||!form.checkValidity())return;
+ const r={date:value('date'),site:value('site'),crew:value('crew'),task:value('task').trim(),qty:+value('qty'),unit:value('unit'),people:+value('people'),hours:+value('hours')};
+ if(!r.task)return show('notice','Укажите вид работы.');
+ if(records.some(item=>item.date===r.date&&item.crew===r.crew))return show('notice','У этой бригады за выбранный день уже есть отчёт. В демо допускается один отчёт за смену на бригаду.');
+ const file=$('photo').files[0];
+ if(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)return show('notice','Выберите фото JPG, PNG или WebP до 8 МБ.');
+ send.disabled=$('restart').disabled=true;
+ try{
+ r.photo=URL.createObjectURL(file);const img=new Image();img.src=r.photo;await img.decode();
+ }catch{
+ if(r.photo)URL.revokeObjectURL(r.photo);return show('notice','Не удалось открыть фото. Выберите другой файл.');
+ }finally{send.disabled=$('restart').disabled=false}
+ }
+ records.unshift(r);latest=r;
+ $('photo').value='';$('day').value=r.date;$('filterSite').value=$('filterCrew').value='';
+ show('notice','✓ Отчёт добавлен в журнал за '+fmt(r.date)+' · '+num(effort(r))+' чел.-ч. Показаны все бригады за день.');
+ draw();document.querySelector('.scroll').scrollTop=0;
+};
+function safeCell(v){
+ let s=String(v).replace(/[\r\n\t]/g,' ');
+ if(/^\s*[=+@-]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+function csv(rows){
+ const data=[['Дата','Объект','Бригада','Работа','Объём','Единица','Человек','Часов на каждого','Человеко-часы','Есть фото']];
+ for(const r of rows)data.push([fmt(r.date),r.site,r.crew,r.task,String(r.qty).replace('.',','),r.unit,r.people,String(r.hours).replace('.',','),String(effort(r)).replace('.',','),r.photo?'Да':'Нет']);
+ return '\uFEFF'+data.map(row=>row.map(safeCell).join(';')).join('\r\n');
+}
+$('export').onclick=()=>{
+ const rows=filtered();if(!rows.length)return;
+ const url=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download='Смена-'+value('day')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+$('closePhoto').onclick=()=>$('viewer').close();
+$('restart').onclick=reset;
+for(const id of ['day','filterSite','filterCrew'])$(id).onchange=draw;
+reset();
+</script>
+</html>
